@@ -1,10 +1,10 @@
-// Charge tout le contenu Markdown au moment du build (Vite import.meta.glob).
+﻿// Charge tout le contenu Markdown au moment du build (Vite import.meta.glob).
 import { parseChapter, parseQuestionFile, parseCaseFile } from './parser.js';
 
-const chapterFiles = import.meta.glob('../../../content/chapitres/*.md', { query: '?raw', import: 'default', eager: true });
-const questionFiles = import.meta.glob('../../../content/questions/*.md', { query: '?raw', import: 'default', eager: true });
-const caseFiles = import.meta.glob('../../../content/etudes-de-cas/*.md', { query: '?raw', import: 'default', eager: true });
-const planFiles = import.meta.glob('../../../content/00-programme-et-plan-de-revision.md', { query: '?raw', import: 'default', eager: true });
+const chapterFiles = import.meta.glob('../../content/chapitres/*.md', { query: '?raw', import: 'default', eager: true });
+const questionFiles = import.meta.glob('../../content/questions/*.md', { query: '?raw', import: 'default', eager: true });
+const caseFiles = import.meta.glob('../../content/etudes-de-cas/*.md', { query: '?raw', import: 'default', eager: true });
+const planFiles = import.meta.glob('../../content/00-programme-et-plan-de-revision.md', { query: '?raw', import: 'default', eager: true });
 
 const baseName = (path) => path.split('/').pop();
 
@@ -30,8 +30,8 @@ export const questionById = Object.fromEntries(questions.map((q) => [q.id, q]));
 export const programme = Object.values(planFiles)[0] || '';
 
 export const DOMAINS = {
-  D1: 'Implémenter et gérer une solution analytique',
-  D2: 'Ingérer et transformer les données',
+  D1: 'ImplÃ©menter et gÃ©rer une solution analytique',
+  D2: 'IngÃ©rer et transformer les donnÃ©es',
   D3: 'Surveiller et optimiser',
 };
 
