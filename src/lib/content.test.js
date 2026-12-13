@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { chapters, questions, regular, cases, chapterById, allFlashcards } from './content.js';
+import { chapters, questions, regular, cases, chapterById, allFlashcards, DOMAINS } from './content.js';
 import { isCorrect } from './scoring.js';
 
 describe('Contenu : chapitres', () => {
@@ -61,6 +61,13 @@ describe('Contenu : banque de questions', () => {
     // la bonne réponse est bien reconnue comme correcte
     const good = q.mode === 'single' ? q.answer[0] : q.answer;
     expect(isCorrect(q, good)).toBe(true);
+  });
+});
+
+describe('Contenu : encodage', () => {
+  it('ne contient aucun accent abîmé (UTF-8 lu comme Latin-1)', () => {
+    const all = JSON.stringify({ DOMAINS, chapters, questions, cases });
+    expect(all).not.toMatch(/Ã[©¨ª«´®¯§ ¹»¼]|Â[ «»]/);
   });
 });
 
